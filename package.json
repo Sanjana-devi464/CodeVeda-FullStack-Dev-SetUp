@@ -1,0 +1,21 @@
+{
+  "name": "fullstack-dev-setup",
+  "version": "1.0.0",
+  "description": "A practice project for full-stack development environment setup",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "fullstack",
+    "nodejs",
+    "development"
+  ],
+  "author": "Shashi2843",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
