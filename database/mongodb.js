@@ -86,6 +86,46 @@ const mongoOperations = {
       console.error('Error deleting user:', error);
       throw error;
     }
+  },
+
+  // Additional functions needed by index.js
+  connect: async () => {
+    return await connectMongoDB();
+  },
+
+  isConnected: () => {
+    return mongoose.connection.readyState === 1;
+  },
+
+  checkConnection: async () => {
+    return mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected';
+  },
+
+  getUserCount: async () => {
+    try {
+      return await User.countDocuments();
+    } catch (error) {
+      console.error('Error getting user count:', error);
+      return 0;
+    }
+  },
+
+  getProductCount: async () => {
+    // Since we don't have a Product model here, return 0
+    return 0;
+  },
+
+  initializeDatabase: async () => {
+    console.log('Database initialized');
+  },
+
+  disconnect: async () => {
+    try {
+      await mongoose.connection.close();
+      console.log('Database disconnected');
+    } catch (error) {
+      console.error('Error disconnecting:', error);
+    }
   }
 };
 

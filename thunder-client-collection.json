@@ -1,0 +1,323 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Full-Stack REST API",
+  "dateExported": "2025-07-25T11:35:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "id": "users-folder",
+      "name": "👥 Users API",
+      "containerId": "",
+      "created": "2025-07-25T11:35:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "id": "products-folder", 
+      "name": "📦 Products API",
+      "containerId": "",
+      "created": "2025-07-25T11:35:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "id": "general-folder",
+      "name": "🔧 General",
+      "containerId": "",
+      "created": "2025-07-25T11:35:00.000Z",
+      "sortNum": 30000
+    }
+  ],
+  "requests": [
+    {
+      "id": "health-check",
+      "name": "Health Check",
+      "url": "http://localhost:3000/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "general-folder"
+    },
+    {
+      "id": "api-docs",
+      "name": "API Documentation",
+      "url": "http://localhost:3000/",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "general-folder"
+    },
+    {
+      "id": "get-all-users",
+      "name": "Get All Users",
+      "url": "http://localhost:3000/api/users",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "get-user-by-id",
+      "name": "Get User by ID",
+      "url": "http://localhost:3000/api/users/1",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "create-user",
+      "name": "Create New User",
+      "url": "http://localhost:3000/api/users",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Client User\",\n  \"email\": \"thunder@example.com\",\n  \"age\": 27,\n  \"role\": \"user\"\n}",
+        "form": []
+      },
+      "params": [],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "update-user",
+      "name": "Update User",
+      "url": "http://localhost:3000/api/users/1",
+      "method": "PUT",
+      "sortNum": 40000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Updated User Name\",\n  \"age\": 32\n}",
+        "form": []
+      },
+      "params": [],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "search-users",
+      "name": "Search Users",
+      "url": "http://localhost:3000/api/users",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "search",
+          "value": "john",
+          "isPath": false
+        },
+        {
+          "name": "role",
+          "value": "admin",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "paginate-users",
+      "name": "Paginate Users",
+      "url": "http://localhost:3000/api/users",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "1",
+          "isPath": false
+        },
+        {
+          "name": "limit",
+          "value": "2",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "delete-user",
+      "name": "Delete User",
+      "url": "http://localhost:3000/api/users/2",
+      "method": "DELETE",
+      "sortNum": 70000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "users-folder"
+    },
+    {
+      "id": "get-all-products",
+      "name": "Get All Products",
+      "url": "http://localhost:3000/api/products",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "get-product-by-id",
+      "name": "Get Product by ID",
+      "url": "http://localhost:3000/api/products/1",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "create-product",
+      "name": "Create New Product",
+      "url": "http://localhost:3000/api/products",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Gaming Mouse\",\n  \"description\": \"High-precision gaming mouse with RGB lighting\",\n  \"price\": 79.99,\n  \"category\": \"Electronics\",\n  \"stock\": 40\n}",
+        "form": []
+      },
+      "params": [],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "update-product",
+      "name": "Update Product",
+      "url": "http://localhost:3000/api/products/1",
+      "method": "PUT",
+      "sortNum": 40000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"price\": 899.99,\n  \"stock\": 15\n}",
+        "form": []
+      },
+      "params": [],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "filter-products",
+      "name": "Filter Products",
+      "url": "http://localhost:3000/api/products",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "category",
+          "value": "Electronics",
+          "isPath": false
+        },
+        {
+          "name": "minPrice",
+          "value": "50",
+          "isPath": false
+        },
+        {
+          "name": "maxPrice",
+          "value": "500",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "search-products",
+      "name": "Search Products",
+      "url": "http://localhost:3000/api/products",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "search",
+          "value": "laptop",
+          "isPath": false
+        }
+      ],
+      "tests": [],
+      "containerId": "products-folder"
+    },
+    {
+      "id": "delete-product",
+      "name": "Delete Product",
+      "url": "http://localhost:3000/api/products/2",
+      "method": "DELETE",
+      "sortNum": 70000,
+      "created": "2025-07-25T11:35:00.000Z",
+      "modified": "2025-07-25T11:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [],
+      "containerId": "products-folder"
+    }
+  ]
+}

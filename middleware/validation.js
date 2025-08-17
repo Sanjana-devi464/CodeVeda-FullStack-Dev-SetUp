@@ -119,10 +119,16 @@ const validate = (req, res, next) => {
   next();
 };
 
+// Async error handler
+const asyncHandler = (fn) => (req, res, next) => {
+  Promise.resolve(fn(req, res, next)).catch(next);
+};
+
 module.exports = {
   userValidationRules,
   productValidationRules,
   userUpdateValidationRules,
   productUpdateValidationRules,
-  validate
+  validate,
+  asyncHandler
 };

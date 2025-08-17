@@ -1,13 +1,19 @@
 // In-memory data store for demonstration
 // In production, this would be replaced with actual database operations
 
+// Import database operations
+const { User: DatabaseUser, userOperations } = require('./database');
+
 class User {
-  constructor(name, email, age, role = 'user') {
+  constructor(name, email, age, role = 'user', password = null) {
     this.id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
     this.name = name;
     this.email = email;
     this.age = age;
     this.role = role;
+    this.password = password; // Hashed password
+    this.isActive = true;
+    this.lastLogin = null;
     this.createdAt = new Date().toISOString();
     this.updatedAt = new Date().toISOString();
   }
@@ -17,8 +23,27 @@ class User {
     if (data.email !== undefined) this.email = data.email;
     if (data.age !== undefined) this.age = data.age;
     if (data.role !== undefined) this.role = data.role;
+    if (data.password !== undefined) this.password = data.password;
+    if (data.isActive !== undefined) this.isActive = data.isActive;
+    if (data.lastLogin !== undefined) this.lastLogin = data.lastLogin;
     this.updatedAt = new Date().toISOString();
     return this;
+  }
+
+  // Return user data without password
+  toJSON() {
+    const { password, ...userWithoutPassword } = this;
+    return userWithoutPassword;
+  }
+
+  // Get user data for JWT payload
+  getJWTPayload() {
+    return {
+      id: this.id,
+      email: this.email,
+      role: this.role,
+      name: this.name
+    };
   }
 }
 
@@ -51,6 +76,7 @@ class Product {
 const users = [];
 const products = [];
 
+
 // Sample data
 const sampleUsers = [
   new User('John Doe', 'john@example.com', 30, 'admin'),
@@ -73,5 +99,8 @@ module.exports = {
   User,
   Product,
   users,
-  products
+  products,
+  // Export database operations for modern usage
+  DatabaseUser,
+  userOperations
 };
